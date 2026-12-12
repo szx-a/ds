@@ -101,7 +101,7 @@ LMA 的两个包都声明了 `dsh.bundle.patch`（指向包内 `cordis.patch.yml
 
 ### 前置：版本对齐（重要）
 
-源码已适配 dsh `0.2.2-rc.3`（含挂载标签实时刷新）。npm 发布版：`latest` = `0.1.1-rc.2`（dsh rc.2），`rc` = `0.4.0-rc.1`（dsh 0.2.2-rc.3，**v2 群-体-词条三层架构**）。
+源码已适配 dsh `0.2.2-rc.5`（含挂载标签实时刷新）。npm 发布版：`latest` = `0.1.1-rc.2`（dsh rc.2），`rc` = `0.4.0-rc.2`（dsh 0.2.2-rc.5，**v2 群-体-词条三层架构**）。
 
 ### 方式一：手动接入（当前可用的方式）
 
@@ -183,17 +183,17 @@ corepack pnpm run build:official # = tsx scripts/build.ts --profile official（9
 
 ### 方式二：npm 安装（web 端）
 
-npm 已发布两个包，**基于 dsh `0.2.2-rc.3`**（`rc` tag），适合 web 端**不想放源码、不想自己构建**的情况（npm 包已含编译好的 `lib/` 产物和类型声明）。
+npm 已发布两个包，**基于 dsh `0.2.2-rc.5`**（`rc` tag），适合 web 端**不想放源码、不想自己构建**的情况（npm 包已含编译好的 `lib/` 产物和类型声明）。
 
-- `@szx-a/dsh-layered-memory-architecture@0.4.0-rc.1`
-- `@szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.1`
+- `@szx-a/dsh-layered-memory-architecture@0.4.0-rc.2`
+- `@szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.2`
 
-> ⚠️ `latest` tag 仍是 `0.1.1-rc.2`（dsh rc.2 旧版）。装 0.3.0 版需显式写 `@0.4.0-rc.1` 或 `@rc`。
+> ⚠️ `latest` tag 仍是 `0.1.1-rc.2`（dsh rc.2 旧版）。装 0.4.0 版需显式写 `@0.4.0-rc.2` 或 `@rc`。
 
 **1. 安装两个包**（装到 web-app bundle）：
 
 ```bash
-pnpm --filter @deepseek-ai/dsh-web-app add @szx-a/dsh-layered-memory-architecture@0.4.0-rc.1 @szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.1
+pnpm --filter @deepseek-ai/dsh-web-app add @szx-a/dsh-layered-memory-architecture@0.4.0-rc.2 @szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.2
 ```
 
 **2. 改 `packages/bundle/web-app/cordis.patch.yml`**（同方式一第 2 步）：加 `memory-store` + `memory-body` 两个 row。
@@ -213,8 +213,8 @@ pnpm --filter @deepseek-ai/dsh-web-app add @szx-a/dsh-layered-memory-architectur
 **1. 打开插件管理器**（桌面端 GUI 或对话里调用），安装两个包：
 
 ```
-@szx-a/dsh-layered-memory-architecture@0.4.0-rc.1
-@szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.1
+@szx-a/dsh-layered-memory-architecture@0.4.0-rc.2
+@szx-a/dsh-layered-memory-architecture-preset@0.4.0-rc.2
 ```
 
 （等价于 `plugin_manager install_bundle <包名>`）
@@ -551,6 +551,7 @@ LMA 不止是一个插件级的优化，而是对 AI 记忆本体论的一次定
 7. LMA 正式架构升级到 **v2 群-体-词条三层**（自顶向下公理切割：族⊃簇⊃向量、公理锚、树状多族路由、群级物理隔离、AI 自动建群 + 阈值/语义双重判定 + 人工仲裁面板）；npm 发布 `0.3.0-rc.1`
 8. 官方出 `v0.2.1-rc.5`，主体更新并跑通（rc.2→rc.5 纯增量：官方仅新增 `ui-entry-customization` 包，LMA 源码零改动、接入点零变化）；npm 发布 `0.3.0-rc.4`
 9. 官方出 `v0.2.2-rc.3`，主体更新并跑通（0.2.1→0.2.2 跨 minor：唯一适配点是 LMA files 白名单加 `lib/typert.remote-client.d.ts.map`，LMA 源码零改动、接入点零变化、micromark override 不再需要）；npm 发布 `0.4.0-rc.1`
+10. 官方出 `v0.2.2-rc.5`，主体更新并跑通（rc.3→rc.5 纯版本号变化：仅 3 个 package.json version bump，零结构变化、LMA 源码零改动）；npm 发布 `0.4.0-rc.2`
 
 ### 关键踩坑（已固化到 `RECOVERY.md`）
 
@@ -590,8 +591,8 @@ LMA 不止是一个插件级的优化，而是对 AI 记忆本体论的一次定
 
 | 项 | 值 |
 |---|---|
-| dsh 版本 | `0.2.2-rc.3`（源码已适配并跑通） |
-| 插件 version | `0.4.0-rc.1`（npm 发布版，dsh 0.2.2-rc.3，**v2 群-体-词条三层**）；源码已适配 `0.2.2-rc.3` |
+| dsh 版本 | `0.2.2-rc.5`（源码已适配并跑通） |
+| 插件 version | `0.4.0-rc.2`（npm 发布版，dsh 0.2.2-rc.5，**v2 群-体-词条三层**）；源码已适配 `0.2.2-rc.5` |
 | npm 包 | `@szx-a/dsh-layered-memory-architecture` + `-preset` |
 | peerDependencies | 发布时由 `pnpm publish` 自动替换 `workspace:*` → 对应官方版本 |
 
@@ -600,7 +601,7 @@ LMA 不止是一个插件级的优化，而是对 AI 记忆本体论的一次定
 | 版本 | 支持状态 |
 |---|---|
 | dsh `v0.1.1-rc.2` | ✅ npm 发布版（`@szx-a/dsh-layered-memory-architecture@0.1.1-rc.2` + `-preset`） |
-| dsh `v0.2.2-rc.3` | ✅ 源码已适配并跑通（主体已更新验证），npm 发布 `0.4.0-rc.1`（`rc` tag，v2 群层） |
+| dsh `v0.2.2-rc.5` | ✅ 源码已适配并跑通（主体已更新验证），npm 发布 `0.4.0-rc.2`（`rc` tag，v2 群层） |
 
 ### 适配 SOP（跟随 dsh 版本更新）
 
