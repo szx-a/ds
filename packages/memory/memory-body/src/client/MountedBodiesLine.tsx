@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
 
 /** 挂载状态标签的注入面。 */

@@ -75,10 +75,10 @@ export async function apply(ctx: ClientContext): Promise<void> {
     },
   })
 
-  ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-    name: 'settings.plugins.tab',
+  ctx.slots.inject('settings.section', () => ctx.slots.register({
+    name: 'settings.section',
     id: 'memory-body',
-    order: 20,
+    order: 25,
     label: () => '记忆体',
     inject: injected,
   }, MemoryBodyTab))

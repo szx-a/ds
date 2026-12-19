@@ -36,7 +36,7 @@ export interface GroupRow {
 }
 
 /** 体管理卡片：群-体两层管理（列出群、创建/删除群、列出体、创建/删除体、展开看条目）。 */
-export function MemoryBodyTab(props: MemoryBodyTabInjected): ReactNode {
+export function MemoryBodyTab(props: MemoryBodyTabInjected & { close?: () => void }): ReactNode {
   const { listBodies, createBody, removeBody, listEntries, listGroups, createGroup, removeGroup, listPendingArbitrations, resolveArbitration } = props
   const [groups, setGroups] = useState<GroupRow[]>([])
   const [bodies, setBodies] = useState<BodyRow[]>([])
